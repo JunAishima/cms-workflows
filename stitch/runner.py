@@ -4,6 +4,7 @@ import re
 from typing import Any, Dict, Iterable, List, Mapping
 
 import numpy as np
+from prefect import get_run_logger
 from tiled.client import from_uri
 from tiled.queries import Key
 
@@ -250,11 +251,15 @@ def _catalog_node(tiled_uri: str, catalog_path: str) -> Any:
 
 
 def _find_run_by_scan_id(node: Any, scan_id: int) -> Any | None:
+    logger = get_run_logger()
     result = node.search(Key("scan_id") == int(scan_id))
+    logger.info(f"results: {result}")
     if len(result) < 1:
+        logger.error("No results")
         return None
 
     matches = [result[key] for key in result]
+    logger.info(f"matches: {matches}")
     return next(
         (candidate for candidate in matches if extract_start_doc(candidate).get("stitch_group_id")),
         matches[0],
