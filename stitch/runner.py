@@ -361,6 +361,7 @@ def _fetch_anchor_runs(
     ``max_lookback`` scan-id window.
     """
     node = _catalog_node(tiled_uri=tiled_uri, catalog_path=catalog_path)
+    logger.info(f"tiled uri: {tiled_uri} catalog_path: {catalog_path}")
 
     anchor_run = None
     if anchor_scan is not None:
