@@ -253,7 +253,7 @@ def _catalog_node(tiled_uri: str, catalog_path: str) -> Any:
 def _find_run_by_scan_id(node: Any, scan_id: int) -> Any | None:
     logger = get_run_logger()
     result = node.search(Key("scan_id") == int(scan_id))
-    logger.info(f"results: {result}")
+    logger.info(f"node: {node} scan_id: {scan_id} results: {result}")
     if len(result) < 1:
         logger.error("No results")
         return None
